@@ -1,0 +1,139 @@
+DOCUMENTAÇÃO TÉCNICA
+
+VISÃO GERAL
+
+Este projeto implementa uma árvore binária para representação e manipulação do código morse.
+A estrutura segue o padrão onde pontos (.) direcionam para a esquerda e traços (-) para a direita.
+
+ESTRUTURA DE DADOS
+
+Classe Nodo
+------------
+Representa um nó individual da árvore. Cada nó contém:
+- caractere: String que armazena a letra ou número
+- esquerda: Referência para o filho esquerdo (ponto)
+- direita: Referência para o filho direito (traço)
+
+A classe possui métodos get e set para encapsulamento dos atributos.
+
+Classe ArvoreBinariaMorse
+--------------------------
+Gerencia a estrutura completa da árvore. Atributos:
+- raiz: Nodo que representa o topo da árvore
+
+MÉTODOS PRINCIPAIS
+
+1. inicializar()
+Cria a raiz da árvore com um nó vazio. Este é o primeiro método a ser chamado.
+
+2. inserir(String codigo, String caractere)
+Percorre a árvore seguindo o código morse:
+- Para cada '.' no código, vai para esquerda
+- Para cada '-' no código, vai para direita
+- Cria nós intermediários se não existirem
+- Ao final do código, insere o caractere no nó
+
+Complexidade: O(n) onde n é o tamanho do código morse
+
+3. buscar(String codigo)
+Percorre a árvore da mesma forma que a inserção:
+- Segue os pontos e traços do código
+- Retorna o caractere encontrado no final
+- Retorna string vazia se não encontrar
+
+Complexidade: O(n) onde n é o tamanho do código morse
+
+4. remover(String codigo)
+Remove um caractere da árvore mantendo a estrutura:
+- Percorre até encontrar o nó
+- Limpa o caractere do nó
+- Se o nó não tiver filhos, remove ele completamente
+- Se tiver filhos, apenas limpa o caractere mas mantém o nó
+
+Esta abordagem garante que outros caracteres abaixo não sejam perdidos.
+
+Complexidade: O(n) onde n é o tamanho do código morse
+
+5. exibir()
+Mostra a estrutura hierárquica da árvore:
+- Usa recursão para percorrer todos os nós
+- Indenta cada nível para mostrar a hierarquia
+- Exibe o código morse e o caractere correspondente
+
+O método privado exibirRecursivo faz o trabalho recursivo.
+
+6. carregarAlfabeto()
+Pré-carrega todas as letras (A-Z) e números (0-9) na árvore.
+Chama o método inserir para cada caractere com seu código morse correspondente.
+
+7. decodificarMensagem(String mensagem)
+Decodifica uma mensagem completa em morse:
+- Separa os códigos por espaço
+- Busca cada código na árvore
+- Concatena os caracteres encontrados
+- Retorna a mensagem decodificada
+
+ALGORITMOS UTILIZADOS
+
+Percurso na Árvore
+------------------
+Todos os métodos (inserir, buscar, remover) usam o mesmo algoritmo básico:
+1. Começar na raiz
+2. Para cada símbolo do código:
+   - Se for '.', ir para esquerda
+   - Se for '-', ir para direita
+3. Retornar ou modificar o nó final
+
+Este é um percurso dirigido pelo código morse, não um percurso tradicional de árvore.
+
+Exibição Recursiva
+------------------
+A exibição usa percurso em pré-ordem modificado:
+1. Processar o nó atual (imprimir código e caractere)
+2. Recursivamente processar filho esquerdo
+3. Recursivamente processar filho direito
+
+RESTRIÇÕES RESPEITADAS
+
+O código foi desenvolvido seguindo as seguintes restrições:
+- Uso apenas de String, int e float como tipos de dados
+- Não usa ArrayList, Vector ou qualquer coleção
+- Não usa StringBuilder (concatenação simples de String)
+- Não usa try-catch ou throws
+- Método length usado apenas para String
+- Não usa estruturas de dados abstratas
+
+COMPLEXIDADE DE ESPAÇO
+
+A árvore armazena até 36 caracteres (26 letras + 10 números).
+A profundidade máxima é 5 (código mais longo: 5 símbolos).
+Espaço: O(N) onde N é o número de caracteres inseridos.
+
+DECISÕES DE IMPLEMENTAÇÃO
+
+1. Por que usar String para caractere?
+Para facilitar o trabalho sem violar as restrições. Usar char exigiria conversões.
+
+2. Por que criar nós intermediários?
+Para manter a estrutura da árvore completa e permitir navegação consistente.
+
+3. Por que não remover nós intermediários na remoção?
+Para preservar os caminhos até outros caracteres que estão abaixo na árvore.
+
+TESTES
+
+O arquivo Teste.java contém casos de teste para todas as funcionalidades:
+- Inserção de caracteres
+- Busca de caracteres
+- Carregamento do alfabeto
+- Decodificação de mensagens
+- Remoção de caracteres
+- Exibição da estrutura
+
+POSSÍVEIS MELHORIAS FUTURAS
+
+1. Adicionar suporte para caracteres especiais (vírgula, ponto, etc)
+2. Implementar codificação (texto para morse)
+3. Adicionar validação de entrada
+4. Criar interface gráfica
+5. Salvar e carregar árvore de arquivo

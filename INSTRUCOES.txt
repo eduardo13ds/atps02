@@ -1,0 +1,35 @@
+
+
+O programa irá abrir um menu com as seguintes opções:
+1 - Inserir caractere
+2 - Buscar caractere
+3 - Remover caractere
+4 - Exibir arvore
+5 - Decodificar mensagem morse
+6 - Sair
+
+EXEMPLOS PRÁTICOS
+
+Exemplo 1: Buscar a letra S
+- Escolha opcao 2
+- Digite: ...
+- Resultado: S
+
+Exemplo 2: Inserir um caractere customizado
+- Escolha opcao 1
+- Digite o codigo morse: .-.-.
+- Digite o caractere: @
+- O caractere @ será inserido no codigo .-.-.
+
+Exemplo 3: Decodificar uma mensagem
+- Escolha opcao 5
+- Digite: .... . .-.. .-.. ---
+- Resultado: HELLO
+
+OBSERVAÇÕES
+
+- Sempre separe os códigos morse por espaços ao decodificar mensagens
+- O ponto (.) vai para esquerda na arvore
+- O traço (-) vai para direita na arvore
+- Ao remover um caractere, a estrutura da arvore é mantida se houver filhos
+- O alfabeto completo é carregado automaticamente ao iniciar o programa
